@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>AliBonus | Claim 5000 LKR instantly</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: #f5f5f5;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    /* AliExpress inspired theme: orange, red, dark grey, card style */
+    .alix-card {
+      max-width: 580px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08), 0 4px 8px rgba(0, 0, 0, 0.02);
+      overflow: hidden;
+      transition: all 0.2s;
+      border: 1px solid #ebebeb;
+    }
+
+    /* AliExpress header bar */
+    .alix-header {
+      background: linear-gradient(135deg, #ff6a00 0%, #ee4d2d 100%);
+      padding: 1.2rem 1.5rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .logo-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .logo-icon {
+      font-size: 28px;
+      font-weight: 800;
+      background: white;
+      color: #ee4d2d;
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 30px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .logo-text {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: white;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    }
+
+    .logo-text span {
+      font-weight: 300;
+      font-size: 1rem;
+    }
+
+    .subhead {
+      font-size: 0.75rem;
+      color: #fff3e6;
+      margin-top: 8px;
+      background: rgba(0,0,0,0.15);
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 40px;
+    }
+
+    /* flash sale style */
+    .flash-badge {
+      background: #fff1e0;
+      border-radius: 16px;
+      margin: 1rem 1rem 0 1rem;
+      padding: 0.7rem;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #ee4d2d;
+      border: 1px solid #ffcd94;
+    }
+
+    /* content area */
+    .alix-body {
+      padding: 1.5rem;
+    }
+
+    /* form styling */
+    .input-field {
+      margin-bottom: 1.2rem;
+    }
+
+    .input-field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #212121;
+      margin-bottom: 6px;
+    }
+
+    .input-field input {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: 14px;
+      border: 1px solid #e0e0e0;
+      background: #fff;
+      font-size: 0.95rem;
+      transition: 0.2s;
+      outline: none;
+    }
+
+    .input-field input:focus {
+      border-color: #ee4d2d;
+      box-shadow: 0 0 0 2px rgba(238, 77, 45, 0.2);
+    }
+
+    /* buttons - AliExpress orange */
+    .btn {
+      width: 100%;
+      padding: 0.9rem;
+      border-radius: 40px;
+      border: none;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: #f0f0f0;
+      color: #212121;
+    }
+
+    .btn-primary {
+      background: linear-gradient(95deg, #ff5722, #ee4d2d);
+      color: white;
+      box-shadow: 0 4px 8px rgba(238, 77, 45, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(238, 77, 45, 0.3);
+    }
+
+    .btn-claim {
+      background: linear-gradient(95deg, #ff8c2e, #ff6218);
+      font-size: 1.1rem;
+      letter-spacing: -0.2px;
+    }
+
+    .btn-claim:disabled {
+      background: #bdbdbd;
+      box-shadow: none;
+      transform: none;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #f5f5f5;
+      border: 1px solid #ddd;
+      color: #ee4d2d;
+    }
+
+    /* dashboard card (AliExpress style wallet) */
+    .wallet-card {
+      background: linear-gradient(145deg, #fff9f5, #fff2eb);
+      border-radius: 24px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid #ffe0cc;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+
+    .balance-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: #b85c1a;
+      letter-spacing: 0.5px;
+    }
+
+    .balance-amount {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #c53a1f;
+      line-height: 1.2;
+    }
+
+    .balance-amount small {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #a5572c;
+    }
+
+    .user-chip {
+      background: white;
+      border-radius: 40px;
+      padding: 0.4rem 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #b04520;
+      margin-top: 10px;
+      border: 1px solid #ffcfb0;
+    }
+
+    .info-note {
+      font-size: 0.7rem;
+      background: #fef3e8;
+      border-radius: 20px;
+      padding: 0.7rem;
+      text-align: center;
+      margin: 1rem 0 0.5rem;
+      color: #a04e1f;
+    }
+
+    .warning {
+      background: #fff0e6;
+      border-left: 4px solid #ff6a00;
+      padding: 0.6rem;
+      font-size: 0.7rem;
+      border-radius: 14px;
+      margin-top: 1rem;
+    }
+
+    .flex-buttons {
+      display: flex;
+      gap: 12px;
+      margin: 1rem 0 0.5rem;
+    }
+
+    hr {
+      margin: 1rem 0;
+      border: none;
+      height: 1px;
+      background: #eee;
+    }
+
+    @media (max-width: 480px) {
+      .alix-body {
+        padding: 1.2rem;
+      }
+      .balance-amount {
+        font-size: 1.8rem;
+      }
+      .flex-buttons {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .logo-text {
+        font-size: 1.5rem;
+      }
+    }
+
+    /* product-like shimmer */
+    .shimmer {
+      background: linear-gradient(90deg, #f0f0f0 25%, #fafafa 50%, #f0f0f0 75%);
+      background-size: 200% 100%;
+    }
+  </style>
+</head>
+<body>
+<div class="alix-card" id="appRoot">
+  <div class="alix-header">
+    <div class="logo-row">
+      <div class="logo-icon">A<span style="font-size:1.2rem;">🎁</span></div>
+      <div class="logo-text">Ali<span>Bonus</span></div>
+    </div>
+    <div class="subhead">🔥 Mega welcome gift • Sri Lanka only 🔥</div>
+  </div>
+  <div class="flash-badge">
+    ⚡ LIMITED OFFER: Register & get <strong>5000 LKR</strong> instantly! ⚡
+  </div>
+  <div class="alix-body" id="dynamicContent">
+    <!-- Dynamic content will be rendered here (registration or dashboard) -->
+  </div>
+</div>
+
+<script>
+  // ==================== MONETAG REDIRECT LINK ====================
+  // 🔁 REPLACE WITH YOUR ACTUAL MONETAG AFFILIATE URL 🔁
+  const MONETAG_LINK = "https://omg10.com/4/10153058";
+  // NOTE: Replace the above with your real Monetag campaign link.
+  // The first time user clicks "Claim 5000 LKR" they will be redirected to this link.
+  // ================================================================
+
+  // Storage keys
+  const STORAGE_KEYS = {
+    REGISTERED: 'alix_reg_user',
+    USER_NAME: 'alix_user_name',
+    USER_EMAIL: 'alix_user_email',
+    BALANCE: 'alix_balance',
+    CLAIMED: 'alix_claimed_flag'
+  };
+
+  // Helper: get current state
+  function getUserState() {
+    const isReg = localStorage.getItem(STORAGE_KEYS.REGISTERED) === 'true';
+    const name = localStorage.getItem(STORAGE_KEYS.USER_NAME) || '';
+    const email = localStorage.getItem(STORAGE_KEYS.USER_EMAIL) || '';
+    const balance = parseInt(localStorage.getItem(STORAGE_KEYS.BALANCE)) || 0;
+    const claimed = localStorage.getItem(STORAGE_KEYS.CLAIMED) === 'true';
+    return { isReg, name, email, balance, claimed };
+  }
+
+  // Reset all user data (new registration)
+  function resetAndClear() {
+    localStorage.removeItem(STORAGE_KEYS.REGISTERED);
+    localStorage.removeItem(STORAGE_KEYS.USER_NAME);
+    localStorage.removeItem(STORAGE_KEYS.USER_EMAIL);
+    localStorage.removeItem(STORAGE_KEYS.BALANCE);
+    localStorage.removeItem(STORAGE_KEYS.CLAIMED);
+  }
+
+  // Show toast (AliExpress style floating message)
+  let toastTimer = null;
+  function showToast(msg, type = 'info') {
+    let toastContainer = document.getElementById('alix-toast');
+    if (!toastContainer) {
+      const div = document.createElement('div');
+      div.id = 'alix-toast';
+      div.style.cssText = 'position:fixed; bottom:25px; left:50%; transform:translateX(-50%); z-index:9999; min-width:180px; max-width:85%; pointer-events:none; text-align:center;';
+      document.body.appendChild(div);
+      toastContainer = div;
+    }
+    const toastMsg = document.createElement('div');
+    const bgColor = type === 'error' ? '#dc2626' : (type === 'success' ? '#2e7d32' : '#ee4d2d');
+    toastMsg.style.cssText = `
+      background: ${bgColor};
+      color: white;
+      padding: 12px 20px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      backdrop-filter: blur(2px);
+    `;
+    toastMsg.innerText = msg;
+    toastContainer.appendChild(toastMsg);
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      if (toastContainer) toastContainer.innerHTML = '';
+    }, 2700);
+  }
+
+  // Register new user -> give 5000 LKR, claimed = false
+  function registerUser(fullName, emailAddress) {
+    const nameTrim = fullName.trim();
+    const emailTrim = emailAddress.trim();
+    if (!nameTrim || !emailTrim) {
+      showToast("Please enter your name & email address", "error");
+      return false;
+    }
+    const emailPattern = /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/;
+    if (!emailPattern.test(emailTrim)) {
+      showToast("Please provide a valid email address", "error");
+      return false;
+    }
+    // clear previous user session (fresh start)
+    resetAndClear();
+    // store new registration
+    localStorage.setItem(STORAGE_KEYS.REGISTERED, 'true');
+    localStorage.setItem(STORAGE_KEYS.USER_NAME, nameTrim);
+    localStorage.setItem(STORAGE_KEYS.USER_EMAIL, emailTrim);
+    localStorage.setItem(STORAGE_KEYS.BALANCE, '5000');
+    localStorage.setItem(STORAGE_KEYS.CLAIMED, 'false');
+    showToast(`🎉 Welcome ${nameTrim}! 5000 LKR added to wallet.`, "success");
+    renderContent();
+    return true;
+  }
+
+  // Claim handler: first click -> redirect to Monetag link
+  function handleClaim() {
+    const { isReg, claimed, balance } = getUserState();
+    if (!isReg) {
+      showToast("Please register first to claim your reward", "error");
+      return;
+    }
+    if (claimed) {
+      showToast("You have already claimed your 5000 LKR. Create a new account to earn again!", "info");
+      return;
+    }
+    if (balance !== 5000) {
+      // safety: ensure balance is correct
+      localStorage.setItem(STORAGE_KEYS.BALANCE, '5000');
+    }
+    // mark claimed immediately before redirect to prevent double action
+    localStorage.setItem(STORAGE_KEYS.CLAIMED, 'true');
+    
+    // optional: show redirect message
+    showToast("🚀 Redirecting to exclusive Monetag offer...", "success");
+    setTimeout(() => {
+      window.location.href = MONETAG_LINK;
+    }, 200);
+  }
+
+  // Render registration form OR dashboard (AliExpress theme)
+  function renderContent() {
+    const container = document.getElementById('dynamicContent');
+    if (!container) return;
+
+    const { isReg, name, email, balance, claimed } = getUserState();
+
+    if (!isReg) {
+      // ---------- REGISTRATION FORM (AliExpress style) ----------
+      container.innerHTML = `
+        <div style="margin-bottom: 0.8rem;">
+          <p style="color:#5a3e2b; font-size:0.85rem; text-align:center; background:#fff3e8; padding:8px; border-radius:40px;">
+            🎁 <strong>₹ → LKR 5000</strong> welcome bonus after registration
+          </p>
+        </div>
+        <div class="input-field">
+          <label>👤 Full name</label>
+          <input type="text" id="regName" placeholder="Kasun Perera" autocomplete="name">
+        </div>
+        <div class="input-field">
+          <label>📧 Email address</label>
+          <input type="email" id="regEmail" placeholder="kasun@example.com" autocomplete="email">
+        </div>
+        <button class="btn btn-primary" id="registerBtn">✨ Register & get 5000 LKR ✨</button>
+        <div class="info-note">
+          🔥 Trusted by 10,000+ Sri Lankans • Instant credit • No hidden fees
+        </div>
+        <div class="warning">
+          💡 After registration, click "Claim 5000 LKR" button to get redirected to our Monetag partner offer page. 
+          First claim is mandatory to receive the reward.
+        </div>
+      `;
+      const regBtn = document.getElementById('registerBtn');
+      if (regBtn) {
+        regBtn.addEventListener('click', () => {
+          const nameVal = document.getElementById('regName')?.value || '';
+          const emailVal = document.getElementById('regEmail')?.value || '';
+          registerUser(nameVal, emailVal);
+        });
+      }
+    } 
+    else {
+      // ---------- DASHBOARD (AliExpress themed wallet) ----------
+      const claimDisabled = claimed ? true : false;
+      const claimBtnText = claimed ? "✅ Already Claimed • 5000 LKR Redeemed" : "🔥 CLAIM YOUR 5000 LKR 🔥";
+      container.innerHTML = `
+        <div class="wallet-card">
+          <div class="balance-title">⭐ TOTAL BONUS BALANCE</div>
+          <div class="balance-amount">LKR ${balance.toLocaleString()} <small>Rs.</small></div>
+          <div class="user-chip">
+            <span>👋 ${escapeHtml(name)}</span> <span style="color:#aaa;">|</span> <span>📧 ${escapeHtml(email)}</span>
+          </div>
+        </div>
+        
+        <div style="background:#ffece0; border-radius:24px; padding:0.8rem 1rem; margin-bottom:1.2rem; border:1px solid #ffc6a6;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span style="font-size:28px;">🏆</span>
+            <div><strong style="color:#b33f1a;">Your 5000 LKR is ready!</strong><br>
+            <span style="font-size:0.7rem;">First click on claim → instant redirect to partner offer (Monetag)</span></div>
+          </div>
+        </div>
+        
+        <button class="btn btn-primary btn-claim" id="claimMainBtn" ${claimDisabled ? 'disabled' : ''}>
+          ${claimBtnText}
+        </button>
+        <p style="font-size:0.65rem; text-align:center; margin-top:6px; color:#cd5c2a;">
+          ${claimed ? '✔ Reward already claimed | ' : '⚡ One claim per registration • '} Redirect will open new tab/window.
+        </p>
+        
+        <hr>
+        <div class="flex-buttons">
+          <button class="btn btn-secondary" id="resetNewUserBtn">⟳ Register new account</button>
+        </div>
+        <div class="warning">
+          🔒 Secure SSL • Each new registration = 5000 LKR + Monetag redirect. 
+          <br><strong>Note:</strong> You must click claim to activate the reward and bonus redirect.
+        </div>
+        <div class="info-note" style="background:#fff2e5; margin-top:12px;">
+          🔗 Monetag partner link will be opened only once per registration.
+        </div>
+      `;
+
+      const claimButton = document.getElementById('claimMainBtn');
+      if (claimButton && !claimed) {
+        claimButton.addEventListener('click', (e) => {
+          e.preventDefault();
+          handleClaim();
+        });
+      } else if (claimButton && claimed) {
+        claimButton.disabled = true;
+      }
+
+      const resetBtn = document.getElementById('resetNewUserBtn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          resetAndClear();
+          renderContent();
+          showToast("Session reset. You can register a new account for another 5000 LKR!", "success");
+        });
+      }
+    }
+  }
+
+  // simple XSS protection
+  function escapeHtml(str) {
+    if (!str) return '';
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    });
+  }
+
+  // Initial load + sync
+  window.addEventListener('DOMContentLoaded', () => {
+    renderContent();
+    // consistency check: if user registered but balance mismatch, set to 5000
+    const { isReg, balance, claimed } = getUserState();
+    if (isReg && balance !== 5000) {
+      localStorage.setItem(STORAGE_KEYS.BALANCE, '5000');
+      renderContent();
+    }
+    if (isReg && claimed === null) {
+      localStorage.setItem(STORAGE_KEYS.CLAIMED, 'false');
+      renderContent();
+    }
+  });
+
+  // optional: listen for storage events (multiple tabs)
+  window.addEventListener('storage', (e) => {
+    if (e.key && e.key.startsWith('alix_')) {
+      renderContent();
+    }
+  });
+
+  // show a small placeholder hint if Monetag link is still demo
+  setTimeout(() => {
+    if (MONETAG_LINK === "https://www.monetag.com/affiliate?click_id=alibonus_lkr5000") {
+      console.warn("https://omg10.com/4/10153058");
+      const warningDiv = document.querySelector('.warning');
+      if (warningDiv && !warningDiv.innerHTML.includes('DEMO MODE')) {
+        warningDiv.innerHTML = `<br>${warningDiv.innerHTML}`;
+      }
+    }
+  }, 100);
+</script>
+</body>
+</html>
